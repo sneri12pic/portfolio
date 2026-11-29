@@ -33,6 +33,7 @@ export default function AndroidDeveloperPage() {
           "UX-informed product development"
         ]}
         projectOrder={[
+          "focustrace",
           "fitness-app",
           "music-and-notes",
           "okta-dashboard",

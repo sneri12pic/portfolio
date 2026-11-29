@@ -28,6 +28,79 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "focustrace",
+    title: "FocusTrace",
+    subtitle:
+      "Local-first screen-time tracker and app blocker for Android and Windows.",
+    shortDescription:
+      "A Flutter screen-time tracker with native Kotlin integration that shows where time goes, enforces app limits and schedules, and keeps data on the device by default.",
+    longDescription:
+      "FocusTrace is a transparent, local-first screen-time tracker built with Flutter, Riverpod, and SQLite, with native Kotlin integration on Android for usage tracking and app blocking. It adds daily limits, schedules, routines, reports, and seven languages, plus an optional Spring Boot sync backend that is off by default. The app is in Google Play closed testing.",
+    roleRelevance: {
+      software:
+        "Shows full product delivery: a cross-platform app, a native platform layer, an optional backend, CI, privacy documentation, Play release work, and measured performance improvements.",
+      backend:
+        "Includes an optional Spring Boot sync service with Spring Security, JPA, Flyway, PostgreSQL, Argon2id password hashing, Docker Compose, and nginx.",
+      android:
+        "The strongest current Android evidence: UsageStatsManager, a foreground blocking service, overlay restrictions, WorkManager sync, and physical-device performance profiling."
+    },
+    techStack: [
+      "Flutter",
+      "Dart",
+      "Riverpod",
+      "SQLite",
+      "Kotlin",
+      "Spring Boot",
+      "PostgreSQL",
+      "Docker",
+      "GitHub Actions"
+    ],
+    highlights: [
+      "Android usage tracking through Usage Access and UsageStatsManager; Windows active-window tracking while the app is open.",
+      "App blocking through immediate restrictions, schedules, daily limits, and routines with shared allowances.",
+      "Usage bubble dashboard, swipeable app-detail charts, calendar heatmap, and weekly reports.",
+      "Seven in-app languages, including the native Android blocker UI.",
+      "Portable JSON backup and restore of history, settings, and restrictions.",
+      "Optional, off-by-default cloud sync that uploads only per-app daily totals.",
+      "Cut UsageEvents processed per blocker tick by 99.9% and dashboard time-to-first-graph by 41%.",
+      "CI runs the Flutter, Android, and backend checks on every push."
+    ],
+    problem:
+      "Screen-time tools are often opaque about what they collect, depend on the cloud, or block apps in ways that feel arbitrary, so people stop trusting or using them.",
+    solution:
+      "FocusTrace keeps tracking and blocking on the device, explains what it reads and why, and makes cloud sync an explicit opt-in that never touches window titles, sessions, or restrictions.",
+    technicalDetails: [
+      "Kept platform data sources isolated behind a capability layer so Android, Windows, and the in-progress iOS port share the same Flutter UI.",
+      "Built native Kotlin services for usage queries, a foreground restriction service, and the blocking overlay.",
+      "Reduced UsageStats query time per blocker tick from 35.0 ms to 3.6 ms (median) on a physical Samsung device.",
+      "Showed cached dashboard content first while live data refreshes, cutting dashboard open to first graph frame from 1,341 ms to 791 ms.",
+      "Built the sync backend with Spring Boot, Spring Security resource server, JPA, Flyway migrations, PostgreSQL, Docker Compose, and nginx, with smoke and backup verification scripts.",
+      "Wrote a privacy policy, account deletion flow, and Play Data safety answers that match what the app actually sends."
+    ],
+    outcomes: [
+      "Shipped to Google Play closed testing with a privacy policy and account deletion page.",
+      "Recorded before/after performance measurements with raw data and regression tests in the repository.",
+      "Started an iOS port with app shell and Screen Time extension targets on macOS CI."
+    ],
+    screenshots: [
+      {
+        src: "/images/projects/focustrace-1.png",
+        alt: "FocusTrace usage bubbles dashboard where bigger bubbles mean more time spent"
+      },
+      {
+        src: "/images/projects/focustrace-2.png",
+        alt: "FocusTrace app detail with monthly totals, daily average, app opens and longest session"
+      },
+      {
+        src: "/images/projects/focustrace-3.png",
+        alt: "FocusTrace restrictions screen with active daily limits and apps ranked by average use"
+      }
+    ],
+    repoUrl: "https://github.com/sneri12pic/FocusTrace",
+    featuredFor: ["software", "backend", "android"],
+    status: "Flutter app in Google Play closed testing"
+  },
+  {
     slug: "fitness-app",
     title: "SDT-Informed Fitness Motivation App",
     subtitle:
@@ -35,14 +108,14 @@ export const projects: Project[] = [
     shortDescription:
       "An Android honours project prototype exploring how fitness applications can balance useful workout tracking with autonomy-supportive motivational design.",
     longDescription:
-      "An Android prototype developed as part of an honours dissertation investigating how fitness applications can balance hedonic and utilitarian design features. The app focused on low-friction workout logging, clear progress feedback, local-first data handling, and optional Health Connect integration.",
+      "An Android workout tracker developed for an honours dissertation investigating how fitness applications can balance hedonic and utilitarian design features. It supports offline guest mode, daily quests, routine planning, set-by-set workout logging, per-exercise trend charts, Health Connect steps and weight, and an optional Kotlin/Ktor authentication API for account-scoped data. The research was written up as a prototype study paper.",
     roleRelevance: {
       software:
         "Shows end-to-end product thinking across requirements, implementation, usability testing, iteration, and maintainable Android architecture.",
       backend:
-        "Useful supporting evidence for data modelling, local persistence, integration boundaries, and clear system design decisions.",
+        "Includes a Kotlin/Ktor auth API with JWT access tokens, refresh-token rotation, bcrypt hashing, Flyway migrations, PostgreSQL support, and JUnit 5 tests.",
       android:
-        "The strongest Android evidence: Kotlin, Jetpack Compose, MVVM, Room, Health Connect, and research-informed UX decisions."
+        "Strong Android evidence: Kotlin, Jetpack Compose, MVVM, constructor-injected ViewModels, Room, Health Connect, Credential Manager, and research-informed UX decisions."
     },
     techStack: [
       "Kotlin",
@@ -50,14 +123,18 @@ export const projects: Project[] = [
       "Room",
       "MVVM",
       "Health Connect",
+      "Ktor",
+      "JWT",
       "UX Research",
       "Self-Determination Theory"
     ],
     highlights: [
       "Built with Kotlin and Jetpack Compose.",
-      "Used MVVM architecture.",
+      "Used MVVM with an app-owned DI container and constructor-injected, unit-tested ViewModels.",
       "Used Room for local persistence.",
       "Included optional Health Connect integration for steps and weight data.",
+      "Optional Ktor auth API with email/password accounts, refresh-token session restore, and guest mode.",
+      "Per-exercise weight and rep trend charts in session review, with per-set chime and haptic feedback.",
       "Designed around Self-Determination Theory: autonomy, competence, and relatedness.",
       "Focused on low-friction workout logging and clearer progress feedback.",
       "Evaluated through formative usability testing using SUS, UEQ-S, task observation, and interviews.",
@@ -72,10 +149,12 @@ export const projects: Project[] = [
       "Used Room for local-first storage of workout data and progress information.",
       "Built Compose screens for workout logging, progress review, and guided motivational moments.",
       "Integrated optional Health Connect data where available without making the prototype depend on external accounts.",
+      "Built a companion Ktor auth service (JWT, refresh-token rotation, bcrypt, Flyway, H2/PostgreSQL) that the app only uses when a base URL is supplied at build time.",
+      "Disabled cloud auto-backup of local fitness data and scoped stored data per account.",
       "Kept claims research-informed and prototype-scoped rather than presenting the app as a commercial or clinical product."
     ],
     outcomes: [
-      "Produced an honours project prototype that connects software design decisions with usability evidence.",
+      "Produced an honours project prototype and a written prototype study connecting design decisions with usability evidence.",
       "Used formative testing to identify friction and redesign key flows.",
       "Created a strong Android portfolio case study for Kotlin, Compose, local data, and product-minded engineering."
     ],
@@ -109,7 +188,7 @@ export const projects: Project[] = [
     ],
     repoUrl: "https://github.com/sneri12pic/sdt-fitness-app",
     featuredFor: ["software", "backend", "android"],
-    status: "Research-informed Android prototype"
+    status: "Honours project, research-informed Android app"
   },
   {
     slug: "okta-dashboard",
@@ -152,12 +231,7 @@ export const projects: Project[] = [
       "Built a focused backend project that can be discussed around API design, authentication, storage, caching, and environment setup.",
       "Created strong evidence for backend graduate and junior developer roles."
     ],
-    screenshots: [
-      {
-        src: "/images/projects/okta-dashboard-1.png",
-        alt: "Okta dashboard backend architecture placeholder"
-      }
-    ],
+    screenshots: [],
     repoUrl: "https://github.com/sneri12pic/okta-dashboard-back",
     featuredFor: ["software", "backend", "android"],
     status: "Backend portfolio project"
@@ -256,12 +330,7 @@ export const projects: Project[] = [
       "Created a compact full-stack project that is easy to explain in interviews.",
       "Demonstrated fundamentals across backend routing, frontend behaviour, and user-centred workflow design."
     ],
-    screenshots: [
-      {
-        src: "/images/projects/music-and-notes-1.png",
-        alt: "Music and Notes PDF viewer placeholder"
-      }
-    ],
+    screenshots: [],
     repoUrl: "https://github.com/sneri12pic/Music-And-Notes",
     featuredFor: ["software", "backend", "android"],
     status: "Supporting full-stack project"

@@ -42,6 +42,7 @@ export default function BackendDeveloperPage() {
           "okta-dashboard",
           "system-architecture",
           "midas-core",
+          "focustrace",
           "secure-dev",
           "music-and-notes",
           "fitness-app"

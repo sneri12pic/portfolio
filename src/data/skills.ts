@@ -7,13 +7,14 @@ export const skillGroups = [
       "FastAPI",
       "Django REST",
       "Spring Boot",
+      "Ktor",
       "REST APIs",
       "Microservices"
     ]
   },
   {
     title: "Android",
-    skills: ["Kotlin", "Jetpack Compose", "Room", "MVVM", "Health Connect"]
+    skills: ["Kotlin", "Jetpack Compose", "Flutter", "Dart", "Riverpod", "Room", "SQLite", "MVVM", "Health Connect"]
   },
   {
     title: "Data and Storage",

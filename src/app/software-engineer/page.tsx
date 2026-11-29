@@ -31,6 +31,7 @@ export default function SoftwareEngineerPage() {
           "product-minded thinking"
         ]}
         projectOrder={[
+          "focustrace",
           "fitness-app",
           "system-architecture",
           "midas-core",

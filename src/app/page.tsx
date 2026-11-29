@@ -14,7 +14,7 @@ import { projects } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Stepan Demianenko | Graduate Software Engineer",
   description:
-    "Portfolio for Stepan Demianenko, a final-year Software Engineering student in Edinburgh focused on backend APIs, Android apps, and reliable systems.",
+    "Portfolio for Stepan Demianenko, a Software Engineering graduate in Edinburgh focused on backend APIs, Android apps, and reliable systems.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Stepan Demianenko | Graduate Software Engineer",
