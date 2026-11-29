@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -27,6 +28,17 @@ export function ProjectCard({
       transition={{ duration: 0.35, ease: "easeOut", delay: index * 0.05 }}
       className="flex h-full flex-col overflow-hidden rounded-2xl border border-petal bg-white/84 shadow-card"
     >
+      {project.screenshots[0] ? (
+        <div className="relative h-60 border-b border-petal/80 bg-cream">
+          <Image
+            src={project.screenshots[0].src}
+            alt={project.screenshots[0].alt}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-contain p-4"
+          />
+        </div>
+      ) : null}
       <div className="border-b border-petal/80 bg-gradient-to-br from-white to-cream p-6">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-rose">
           {project.status}
@@ -37,7 +49,7 @@ export function ProjectCard({
         <p className="mt-2 text-sm font-medium text-clay">{project.subtitle}</p>
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-sm leading-6 text-warm-gray">{description}</p>
+        <p className="line-clamp-3 text-sm leading-6 text-warm-gray">{description}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {project.techStack.slice(0, 6).map((tech) => (
             <TechTag key={tech} label={tech} />

@@ -28,7 +28,7 @@ const roles = [
   {
     title: "Software Engineer",
     summary:
-      "Broad graduate engineering evidence across backend APIs, Android development, databases, CI/CD, and product-minded delivery.",
+      "Backend APIs, Android apps, and product-minded delivery.",
     skills: ["Python", "Java", "Kotlin", "CI/CD"],
     href: "/software-engineer",
     cvHref: "/cv/software-engineer"
@@ -36,7 +36,7 @@ const roles = [
   {
     title: "Backend Developer",
     summary:
-      "Backend-focused evidence around REST APIs, FastAPI, Django REST, Spring Boot, microservices, data storage, Docker, and GitHub Actions.",
+      "REST APIs, microservices, databases, and Docker.",
     skills: ["Python", "Java", "FastAPI", "Spring Boot", "Docker"],
     href: "/backend-developer",
     cvHref: "/cv/backend-developer"
@@ -44,8 +44,8 @@ const roles = [
   {
     title: "Android Developer",
     summary:
-      "Android-focused evidence around Kotlin, Jetpack Compose, MVVM, Room, local-first data handling, Health Connect, and usability testing.",
-    skills: ["Kotlin", "Compose", "Room", "MVVM", "UX"],
+      "Kotlin, Compose, Flutter, and local-first data.",
+    skills: ["Kotlin", "Compose", "Flutter", "Room"],
     href: "/android-developer",
     cvHref: "/cv/android-developer"
   }
@@ -59,8 +59,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Role paths"
-          title="One portfolio, tailored for three role types"
-          text="Shared projects and experience are presented through role-specific pages so each application can lead with the most relevant evidence."
+          title="Pick a role"
         />
         <div className="grid gap-6 lg:grid-cols-3">
           {roles.map((role, index) => (
@@ -72,8 +71,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Selected work"
-          title="Projects with practical engineering evidence"
-          text="Android, backend, architecture, and supporting full-stack work without presenting prototypes as production systems."
+          title="Projects"
         />
         <div className="grid gap-6 md:grid-cols-2">
           {projects.slice(0, 4).map((project, index) => (
