@@ -231,7 +231,16 @@ export const projects: Project[] = [
       "Built a focused backend project that can be discussed around API design, authentication, storage, caching, and environment setup.",
       "Created strong evidence for backend graduate and junior developer roles."
     ],
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/images/projects/okta-dashboard-1.webp",
+        alt: "OktaAnalytics dashboard with event totals, failed logins, event activity chart and event distribution"
+      },
+      {
+        src: "/images/projects/okta-dashboard-2.webp",
+        alt: "OktaAnalytics metrics page with device usage, geographic distribution, MFA methods and app usage"
+      }
+    ],
     repoUrl: "https://github.com/sneri12pic/okta-dashboard-back",
     featuredFor: ["software", "backend", "android"],
     status: "Backend portfolio project"
