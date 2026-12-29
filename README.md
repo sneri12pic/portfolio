@@ -159,4 +159,7 @@ The TODO comment for this upgrade is in `src/components/ContactForm.tsx`.
 /cv/backend-developer
 /cv/android-developer
 /contact
+/focustrace/privacy
+/focustrace/terms
+/focustrace/delete-account.html
 ```
