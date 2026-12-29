@@ -31,56 +31,52 @@ export const projects: Project[] = [
     slug: "focustrace",
     title: "FocusTrace",
     subtitle:
-      "Local-first screen-time tracker and app blocker for Android and Windows.",
+      "Local-first screen-time tracker and app blocker for Android.",
     shortDescription:
-      "A Flutter screen-time tracker with native Kotlin integration that shows where time goes, enforces app limits and schedules, and keeps data on the device by default.",
+      "A Flutter screen-time tracker with native Kotlin integration that shows where time goes, enforces app limits and schedules, and works without an account.",
     longDescription:
-      "FocusTrace is a transparent, local-first screen-time tracker built with Flutter, Riverpod, and SQLite, with native Kotlin integration on Android for usage tracking and app blocking. It adds daily limits, schedules, routines, reports, and seven languages, plus an optional Spring Boot sync backend that is off by default. The app is in Google Play closed testing.",
+      "FocusTrace is a transparent, local-first screen-time tracker built with Flutter, Riverpod, and SQLite, with native Kotlin integration on Android for usage tracking and app blocking. It adds daily limits, schedules, routines, optional Reels and Shorts blocking, reports, daily check-ins, and seven languages. It has no account and no cloud sync. The app is in Google Play closed testing.",
     roleRelevance: {
       software:
-        "Shows full product delivery: a cross-platform app, a native platform layer, an optional backend, CI, privacy documentation, Play release work, and measured performance improvements.",
+        "Shows full product delivery: a Flutter app, a native Android layer, automated tests, privacy documentation, Play release work, and measured performance improvements.",
       backend:
-        "Includes an optional Spring Boot sync service with Spring Security, JPA, Flyway, PostgreSQL, Argon2id password hashing, Docker Compose, and nginx.",
+        "An unreleased Spring Boot sync service, separate from the app people use, with Spring Security, JPA, Flyway, PostgreSQL, Argon2id password hashing, Docker Compose, and nginx.",
       android:
-        "The strongest current Android evidence: UsageStatsManager, a foreground blocking service, overlay restrictions, WorkManager sync, and physical-device performance profiling."
+        "The strongest current Android evidence: UsageStatsManager, a foreground blocking service, overlay restrictions, WorkManager jobs, and physical-device performance profiling."
     },
     techStack: [
       "Flutter",
       "Dart",
       "Riverpod",
       "SQLite",
-      "Kotlin",
-      "Spring Boot",
-      "PostgreSQL",
-      "Docker",
-      "GitHub Actions"
+      "Kotlin"
     ],
     highlights: [
-      "Android usage tracking through Usage Access and UsageStatsManager; Windows active-window tracking while the app is open.",
+      "Android usage tracking through Usage Access and UsageStatsManager.",
       "App blocking through immediate restrictions, schedules, daily limits, and routines with shared allowances.",
       "Usage bubble dashboard, swipeable app-detail charts, calendar heatmap, and weekly reports.",
       "Seven in-app languages, including the native Android blocker UI.",
       "Portable JSON backup and restore of history, settings, and restrictions.",
-      "Optional, off-by-default cloud sync that uploads only per-app daily totals.",
+      "Optional Reels and Shorts blocking and short video counts through Android's Accessibility service.",
       "Cut UsageEvents processed per blocker tick by 99.9% and dashboard time-to-first-graph by 41%.",
-      "CI runs the Flutter, Android, and backend checks on every push."
+      "Flutter unit and widget tests, Android unit tests, and Android lint."
     ],
     problem:
       "Screen-time tools are often opaque about what they collect, depend on the cloud, or block apps in ways that feel arbitrary, so people stop trusting or using them.",
     solution:
-      "FocusTrace keeps tracking and blocking on the device, explains what it reads and why, and makes cloud sync an explicit opt-in that never touches window titles, sessions, or restrictions.",
+      "FocusTrace does its tracking and blocking on the device, explains what it reads and why, and needs no account. Data leaves the phone only through Android's own backup or files the user chooses to share.",
     technicalDetails: [
-      "Kept platform data sources isolated behind a capability layer so Android, Windows, and the in-progress iOS port share the same Flutter UI.",
+      "Kept platform data sources isolated behind a capability layer, so unreleased Windows and iOS prototypes can share the same Flutter UI.",
       "Built native Kotlin services for usage queries, a foreground restriction service, and the blocking overlay.",
       "Reduced UsageStats query time per blocker tick from 35.0 ms to 3.6 ms (median) on a physical Samsung device.",
       "Showed cached dashboard content first while live data refreshes, cutting dashboard open to first graph frame from 1,341 ms to 791 ms.",
-      "Built the sync backend with Spring Boot, Spring Security resource server, JPA, Flyway migrations, PostgreSQL, Docker Compose, and nginx, with smoke and backup verification scripts.",
-      "Wrote a privacy policy, account deletion flow, and Play Data safety answers that match what the app actually sends."
+      "Built an unreleased sync backend with Spring Boot, Spring Security resource server, JPA, Flyway migrations, PostgreSQL, Docker Compose, and nginx. It is switched off and hidden in the released app.",
+      "Wrote a privacy policy and in-app disclosures based on an audit of what the app stores."
     ],
     outcomes: [
-      "Shipped to Google Play closed testing with a privacy policy and account deletion page.",
-      "Recorded before/after performance measurements with raw data and regression tests in the repository.",
-      "Started an iOS port with app shell and Screen Time extension targets on macOS CI."
+      "Shipped to Google Play closed testing with a public privacy policy and terms of use.",
+      "Recorded before/after performance measurements on a physical phone, backed by regression tests.",
+      "Started an iOS port, which is not released."
     ],
     screenshots: [
       {
@@ -96,7 +92,7 @@ export const projects: Project[] = [
         alt: "FocusTrace restrictions screen with active daily limits and apps ranked by average use"
       }
     ],
-    repoUrl: "https://github.com/sneri12pic/FocusTrace",
+    repoUrl: "https://github.com/sneri12pic/FocusTrace-Showcase",
     featuredFor: ["software", "backend", "android"],
     status: "Flutter app in Google Play closed testing"
   },
